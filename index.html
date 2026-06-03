@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Statistics Calculator</h1>
+            <p>Compute robust statistics and visualize distributions effortlessly.</p>
+        </header>
+
+        <section class="input-section glass-panel">
+            <label for="data-input">Enter Data (comma-separated):</label>
+            <textarea id="data-input" placeholder="e.g., 10, 20, 30.5, 42, 50, 60, 70" rows="3"></textarea>
+            <button id="calculate-btn">Calculate Stats</button>
+            <div id="error-message" class="error hidden">Please enter valid numeric data.</div>
+        </section>
+
+        <section id="results-section" class="results-section hidden">
+            <div class="stats-grid">
+                <div class="stat-card glass-panel">
+                    <h3>Mean</h3>
+                    <div id="stat-mean" class="stat-value">--</div>
+                </div>
+                <div class="stat-card glass-panel">
+                    <h3>Median</h3>
+                    <div id="stat-median" class="stat-value">--</div>
+                </div>
+                <div class="stat-card glass-panel">
+                    <h3>Mode</h3>
+                    <div id="stat-mode" class="stat-value">--</div>
+                </div>
+                <div class="stat-card glass-panel">
+                    <h3>MAD <small>(Mean Abs Deviation)</small></h3>
+                    <div id="stat-mad" class="stat-value">--</div>
+                </div>
+            </div>
+
+            <div class="five-number-summary glass-panel">
+                <h2>5-Number Summary</h2>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <span>Min</span>
+                        <span id="stat-min" class="summary-value">--</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Q1</span>
+                        <span id="stat-q1" class="summary-value">--</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Median</span>
+                        <span id="stat-median-5" class="summary-value">--</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Q3</span>
+                        <span id="stat-q3" class="summary-value">--</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Max</span>
+                        <span id="stat-max" class="summary-value">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="plot-section glass-panel">
+                <h2>Box and Whiskers Plot</h2>
+                <div class="plot-container">
+                    <svg id="box-plot" width="100%" height="200"></svg>
+                </div>
+            </div>
+
+            <div class="plot-section glass-panel">
+                <h2>Dot Plot</h2>
+                <div class="plot-container">
+                    <svg id="dot-plot" width="100%" height="200"></svg>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
